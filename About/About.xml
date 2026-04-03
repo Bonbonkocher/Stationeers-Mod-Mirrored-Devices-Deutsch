@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>Mirrored Devices Deutsch</Name>
+  <Author>Bonbonkocher</Author>
+  <Version>0.0.2</Version>
+  <Description>
+    Dieser mod erfodert, Mirrored Devices von VincentCharpentier
+	  This mod adds a mirrored variant for several devices in the game.
+
+	  [b]Atmospherics[/b]
+	  - Air Conditioner
+	  - Filtration
+	  - Electrolyser
+	  - Nitrolyser
+	  - H2 Combustor
+
+	  [b]Phase change devices[/b]
+	  - Evaporation Chamber
+	  - Condensation Chamber
+
+	  [b]Pumps and regulators[/b]
+	  - Volume pump / Liquid volume pump
+	  - Pressure regulator / Liquid pressure regulator
+	  - Back-pressure regulator / Liquid back-pressure regulator
+	  - Pressurant valve
+	  - Purge valve
+
+	  [b]Sorter and Logic sorter[/b]
+
+	  [b]Advanced Furnace[/b]
+
+	  [b]Heat Exchangers[/b]
+	  - Large Direct Heat Exchanger - Gas + Liquid
+	  - Super-Large Direct Heat Exchanger (Gas to Liquid)
+
+
+	  Thanks to Vanguard for their contribution extending the list of mirrored devices &lt;3
+
+        [b]WARNING:[/b] This is a StationeersLaunchPad Plugin Mod. It requires BepInEx to be installed with the StationeersLaunchPad plugin.
+        See: https://github.com/StationeersLaunchPad/StationeersLaunchPad
+    </Description>
+  <ChangeLog xsi:nil="true" />
+  <WorkshopHandle>3694636244</WorkshopHandle>
+  <Tags />
+  <InGameDescription xsi:nil="true" />
+</ModMetadata>

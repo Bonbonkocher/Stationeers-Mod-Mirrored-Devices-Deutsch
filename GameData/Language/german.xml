@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>Deutsch</Name>
+  <Code>DE</Code>
+  <Font>font_english</Font>
+  <Things>
+    <RecordThing>
+      <Key>StructureVolumePumpMirrored</Key>
+      <Value>Volumenpumpe Gespiegelt</Value>
+      <Description>Die Volumenpumpe pumpt pumpbare Gase. Sie dient zudem dazu, Rohrnetze in separate Netzwerke aufzuteilen.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureSuperLargeDirectHeatExchangeGastoLiquidMirrored</Key>
+      <Value>Supergroßer direkter Wärmetauscher Gespiegelt - Gas zu Flüssigkeit</Value>
+      <Description>Direkte Wärmetauscher gleichen die Temperatur der zwei Eingangsnetze an.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureSorterMirrored</Key>
+      <Value>Sortierer Gespiegelt</Value>
+      <Description>Keine Automatisierung ist vollständig ohne eine Möglichkeit, verschiedene Gegenstände in verschiedene Teile eines Systems zu bewegen. Der {LINK:Xigo;Xigo} A2B-Sortierer kann über einen Computer mit einem {THING:MotherboardSorter} programmiert werden, um verschiedene Gegenstände in unterschiedliche Schachtnetzwerke zu leiten. Gefilterte Gegenstände werden immer an der rechten Seite des Sortierers ausgegeben, während nicht gefilterte Gegenstände geradeaus weiterlaufen.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructurePurgeValveMirrored</Key>
+      <Value>Entlüftungsventil Gespiegelt</Value>
+      <Description>Ermöglicht das Entfernen von Treibgas und verdampften Flüssigkeiten aus einer Flüssigkeitsleitung. In seiner Funktion ähnlich wie ein {THING:StructureBackPressureRegulator}, leitet das {THING:StructurePurgeValve} Gas von der Eingangs-Flüssigkeitsleitung in die Ausgangs-Gasleitung um, mit dem Ziel, den Druck am Eingang auf dem Zielwert zu halten.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructurePressureRegulatorMirrored</Key>
+      <Value>Druckregler Gespiegelt</Value>
+      <Description>Druckregler steuern den Gasfluss zwischen zwei Rohrnetzen und verschieben Gas, bis ein eingestellter Druck auf der Auslassseite erreicht ist oder der Gasvorrat erschöpft ist. Der Rückdruckregler hingegen arbeitet erst, wenn der Druck auf der Einlassseite den eingestellten Wert überschreitet. Mit einem Maximaldruck von über 20.000 kPa benötigt er Strom für den Betrieb.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructurePressurantValveMirrored</Key>
+      <Value>Druckbeaufschlagungsventil Gespiegelt</Value>
+      <Description>Pumpt Gas in eine Flüssigkeitsleitung, um den Druck zu erhöhen.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureNitrolyzerMirrored</Key>
+      <Value>Nitrolyzer Gespiegelt</Value>
+      <Description>Dieses Gerät wird verwendet, um {GAS:NitrousOxide} aus {GAS:Oxygen}, {GAS:Nitrogen} und einer großen Menge Energie zu erzeugen. Der Prozess wandelt nicht das gesamte verfügbare Gas auf einmal um, sodass der Ausgang eine Mischung aus allen drei Gasen ist, die eventuell weiterverarbeitet werden muss. Mehr Lachgas (NOS) wird erzeugt, wenn das Gas in der Maschine nahe einem 1:1-Verhältnis von Sauerstoff zu Stickstoff liegt. Die zweite Gaseinlassleitung ist optional und wird nicht benötigt, wenn das Gas bereits vorgemischt ist.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureNitrolyzerMirrored</Key>
+      <Value>Nitrolyzer Gespiegelt</Value>
+      <Description>Dieses Gerät wird verwendet, um {GAS:NitrousOxide} aus {GAS:Oxygen}, {GAS:Nitrogen} und einer großen Menge Energie zu erzeugen. Der Prozess wandelt nicht das gesamte verfügbare Gas auf einmal um, sodass der Ausgang eine Mischung aus allen drei Gasen ist, die eventuell weiterverarbeitet werden muss. Mehr Lachgas (NOS) wird erzeugt, wenn das Gas in der Maschine nahe einem 1:1-Verhältnis von Sauerstoff zu Stickstoff liegt. Die zweite Gaseinlassleitung ist optional und wird nicht benötigt, wenn das Gas bereits vorgemischt ist.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureLogicSorterMirrored</Key>
+      <Value>Logik-Sortierer Gespiegelt</Value>
+      <Description>Enthält einen internen Speicher, der geprüft wird, um zu bestimmen, ob etwas sortiert werden soll. Wenn sich ein Gegenstand im {SLOT:Import}-Slot befindet, wird der Stapel geprüft; ist das Ergebnis wahr, wird der Gegenstand in den {SLOT:Export2}-Slot bewegt, andernfalls in den {SLOT:Export}-Slot. Der Modus bestimmt, wie der Stapel bewertet wird; standardmäßig ist der Modus auf ALL eingestellt, sodass jede Anweisung im Stapel wahr zurückgeben müsste.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureLiquidVolumePumpMirrored</Key>
+      <Value>Flüssigkeits-Volumenpumpe Gespiegelt</Value>
+      <Description />
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureLiquidPressureRegulatorMirrored</Key>
+      <Value>Flüssigkeits-Volumenregler Gespiegelt</Value>
+      <Description>Reguliert das Volumenverhältnis der Flüssigkeit im Ausgangs-Flüssigkeitsrohr. Dies wird als Prozentsatz ausgedrückt, wobei 100 vollständig gefüllt und 0 leer bedeutet.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureLargeDirectHeatExchangeGastoGasMirrored</Key>
+      <Value>Großer direkter Wärmetauscher Gespiegelt - Gas + Gas</Value>
+      <Description>Direkte Wärmetauscher gleichen die Temperatur der zwei Eingangsnetze an.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureLargeDirectHeatExchangeGastoLiquidMirrored</Key>
+      <Value>Großer direkter Wärmetauscher Gespiegelt - Gas + Flüssigkeit</Value>
+      <Description>Direkte Wärmetauscher gleichen die Temperatur der zwei Eingangsnetze an.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureFiltrationMirrored</Key>
+      <Value>Filtrierung Gespiegelt</Value>
+      <Description>Die Filtrierungseinheit basiert auf einem langjährigen {LINK:ExMin;ExMin} System, das seinerseits auf älteren Designs unbekannter Herkunft beruht. Sie ist im {THING:ItemKitAtmospherics} verfügbar.
+      Das Gerät hat sich dennoch als unverzichtbar für atmosphärische Systeme der {LINK:Stationeers;Stationeer} erwiesen, da es unter Verwendung eines Dual-Filter-Arrays zwei {LINK:GasPage;gases} gleichzeitig aus einem einzigen Rohrnetz filtern kann. Die Einheit verfügt über einen Eingang, einen Filterausgang sowie einen ungefilterten Auslass für jegliche Restgase.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureFiltrationLiquidMirrored</Key>
+      <Value>Flüssigkeitsfiltrierung Gespiegelt</Value>
+      <Description />
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureEvaporationChamberMirrored</Key>
+      <Value>Verdampfungskammer Gespiegelt</Value>
+      <Description>Ein Gerät zum sicheren Verdampfen von Flüssigkeiten in Gase. Flüssigkeiten und Gase koexistieren sicher im Inneren des Geräts. Durch Absenken des Druckziels des eingebauten Rückdruckreglers über das Einstellrad wird die Siedetemperatur der Flüssigkeiten im Inneren verändert.
+        Der sekundäre Gaseingang auf der linken Seite ist ein Wärmetauschereingang und ermöglicht den Wärmeaustausch zwischen dem sekundären Eingangsrohr und der internen Atmosphäre der Verdampfungskammer.
+        In Kombination mit der {THING:StructureCondensationChamber} können Stationeers die Phasenwechseleigenschaften von Gasen nutzen, um eine eigene Klimaanlage zu bauen.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureElectrolyzerMirrored</Key>
+      <Value>Elektrolyseur Gespiegelt</Value>
+      <Description>Der von {LINK:Norsec;Norsec} entworfene Elektrolyseur spaltet {GAS:Water} in Wasserstoff und {GAS:Oxygen} auf. Das Gerät nutzt eine unbekannte, proprietäre Technologie und verwendet die latente Wärme des Wassers als Energiequelle für den Elektrolyseprozess. Wenn es einen Nachteil dieser beinahe wunderbaren Spaltung gibt, dann ist es der, dass das Gerät durch die verfügbare Strommenge begrenzt ist, die zur Aufrechterhaltung der Temperaturausgabe genutzt wird. Mit anderen Worten: Die Maschine arbeitet am besten mit heißem Gas.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureCondensationChamberMirrored</Key>
+      <Value>Kondensationskammer Gespiegelt</Value>
+      <Description>Ein Gerät zum sicheren Kondensieren von Gasen in Flüssigkeiten. Flüssigkeiten und Gase koexistieren sicher im Inneren des Geräts. Die Kammer wird über ihren eingebauten Druckregler auf den über das Einstellrad festgelegten Zielwert druckbeaufschlagt.
+        Der sekundäre Gaseingang auf der linken Seite ist ein Wärmetauschereingang und ermöglicht den Wärmeaustausch zwischen dem sekundären Eingangsrohr und der internen Atmosphäre der Kondensationskammer.
+        In Kombination mit der {THING:StructureEvaporationChamber} können Stationeers die Phasenwechseleigenschaften von Gasen nutzen, um eine eigene Klimaanlage zu bauen.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureBackPressureRegulatorMirrored</Key>
+      <Value>Rückdruckregler Gespiegelt</Value>
+      <Description>Im Gegensatz zum {THING:StructurePressureRegulator}, der schließt, wenn der Eingang einen bestimmten Druck überschreitet, öffnet der Rückdruckregler, wenn der Eingangsdruck einen bestimmten Wert erreicht.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureBackLiquidPressureRegulatorMirrored</Key>
+      <Value>Flüssigkeits-Rückvolumenregler Gespiegelt</Value>
+      <Description>Reguliert das Volumenverhältnis der Flüssigkeit im Eingangs-Flüssigkeitsrohr. Dies wird als Prozentsatz ausgedrückt, wobei 100 vollständig gefüllt und 0 leer bedeutet.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureAirConditionerMirrored</Key>
+      <Value>Klimaanlage Gespiegelt</Value>
+      <Description>Gebaut mit dem {THING:ItemKitAtmospherics}, wird die von {LINK:ExMin;ExMin-entworfene} Klimaanlage verwendet, um die Temperatur des Eingangsgases zu erhöhen oder zu senken.
+      Die Einheit verfügt über drei Rohranschlüsse: Eingang (Input), Ausgang (Output) und Abfall (Waste). Gas, das in den Eingang geleitet wird, wird erhitzt oder gekühlt, um die Zieltemperatur zu erreichen, während das Gegenteil mit dem Gas im Abfallnetz geschieht.
+      Mehrere Effizienz-Multiplikatoren können die Energiemenge beeinflussen, die die Klimaanlage verbraucht; diese können auf dem grünen Informationspanel der Einheit eingesehen werden. Wenn die Temperaturdifferenz zwischen Eingang und Abfall zunimmt, verringert sich der Multiplikator für die Temperaturdifferenz-Effizienz. Wenn die Eingangs- oder Abfalltemperatur extrem heiß oder kalt ist, sinkt die Betriebstemperatur-Effizienz. Wenn das Eingangs- oder Abfallrohr niedrige Drücke erreicht, sinkt die Druck-Effizienz.
+      {THING:StructurePipeRadiator}s können nützlich sein, um extreme Rohr-Temperaturen wieder in Richtung normaler Umgebungstemperaturen zu bringen.
+      Für weitere Informationen zur Verwendung der Klimaanlage konsultiere die {LINK:TemperatureControlPage;temperature control} Handbuchseite.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureAdvancedFurnace</Key>
+      <Value>Fortgeschrittener Schmelzofen Gespiegelt</Value>
+      <Description>Der fortgeschrittene Schmelzofen ist mit integrierten Einlass- und Auslasspumpen ausgestattet, um den Innendruck der Einheit zu steuern.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>StructureH2CombustorMirrored</Key>
+      <Value>H2 Verbrenner Gespiegelt</Value>
+      <Description>Der Verbrenner ermöglicht eine kontrollierte Verbrennung flüchtiger Gase. Wenn er mit {GAS:Hydrogen} und {GAS:Oxygen} gespeist wird, gibt er {GAS:Steam} aus, der zu Trinkwasser oder für die Hydrokultur abgekühlt werden kann.</Description>
+    </RecordThing>
+    <RecordThing>
+      <Key>H2CombustorMirrored</Key>
+      <Value>H2 Verbrenner Gespiegelt</Value>
+      <Description>Der Verbrenner ermöglicht eine kontrollierte Verbrennung flüchtiger Gase. Wenn er mit {GAS:Hydrogen} und {GAS:Oxygen} gespeist wird, gibt er {GAS:Steam} aus, der zu Trinkwasser oder für die Hydrokultur abgekühlt werden kann.</Description>
+    </RecordThing>
+    
+    
+  </Things>
+</Language>
