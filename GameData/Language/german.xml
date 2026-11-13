@@ -101,7 +101,7 @@
     </RecordThing>
     <RecordThing>
       <Key>StructureBackPressureRegulatorMirrored</Key>
-      <Value>Rückdruckregler Gespiegelt</Value>
+      <Value>Gegendruckregler Gespiegelt</Value>
       <Description>Im Gegensatz zum {THING:StructurePressureRegulator}, der schließt, wenn der Eingang einen bestimmten Druck überschreitet, öffnet der Rückdruckregler, wenn der Eingangsdruck einen bestimmten Wert erreicht.</Description>
     </RecordThing>
     <RecordThing>
