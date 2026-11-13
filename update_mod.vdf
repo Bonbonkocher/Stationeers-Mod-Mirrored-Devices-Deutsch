@@ -1,0 +1,9 @@
+$vdfContent = @"
+"workshopitem"
+{
+ "appid"              "544550"
+ "publishedfileid"    "3694636244" 
+ "contentfolder"      "$contentFolder"
+ "changenotes"        "$steamNotes"
+}
+"@

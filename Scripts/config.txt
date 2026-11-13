@@ -1,0 +1,9 @@
+﻿# GitHelfer Konfigurationsdatei
+# -----------------------------------------------------
+# STEAM_WORKSHOP_ID: Deine ID aus der URL im Workshop
+# MOD_QUELLE_ORDNER: Der Unterordner in StationeersDE (z.B. rocketstation_Data oder mirrored_devices)
+# FALLBACK_MOD_NAME: Name, falls name.txt fehlt
+# -----------------------------------------------------
+STEAM_WORKSHOP_ID=3694636244
+MOD_QUELLE_ORDNER=mirrored_devices
+FALLBACK_MOD_NAME=Stationeers-Mod-Mirrored-Devices-Deutsch
