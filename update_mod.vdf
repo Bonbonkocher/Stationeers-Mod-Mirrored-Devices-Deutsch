@@ -1,9 +1,7 @@
-$vdfContent = @"
 "workshopitem"
 {
  "appid"              "544550"
- "publishedfileid"    "3694636244" 
- "contentfolder"      "$contentFolder"
- "changenotes"        "$steamNotes"
+ "publishedfileid"    "3694636244"
+ "contentfolder"      "C:\Users\johnn\Desktop\Projekte\Steam\Stationeers-Mod-Mirrored-Devices-Deutsch\SteamMod"
+ "changenotes"        "update auf 0.0.3, änderung übersetzungsfehler behoben: Rückdruckregler -> Gegendruckregler"
 }
-"@

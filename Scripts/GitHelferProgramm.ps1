@@ -1,56 +1,30 @@
 # ==============================================================================
 # GIT-HELFER (PowerShell for Windows)
 # Copyright (c) 2026 Jens (Bonbonkocher)
-# Dynamische Konfiguration ueber config.txt
 # ==============================================================================
 
-# Skript liegt in "Scripts/", Root ist ein Ordner darueber
+# Skript liegt in "Scripts/", Root ist ein Ordner darüber
 $ORDNER_SCRIPTS = $PSScriptRoot
 $PROJEKT_ROOT   = (Get-Item $PSScriptRoot).Parent.FullName
 
+# Arbeitsverzeichnis auf das Projekt-Root setzen
 Set-Location $PROJEKT_ROOT
 
 # --- PFADE ---
 $DATEI_VERSION  = Join-Path $ORDNER_SCRIPTS "version.txt"
 $DATEI_NAME     = Join-Path $ORDNER_SCRIPTS "name.txt"
-$DATEI_CONFIG   = Join-Path $ORDNER_SCRIPTS "config.txt"
 $VDF_PFAD       = Join-Path $PROJEKT_ROOT "update_mod.vdf"
-$STEAMCMD_PFAD  = Join-Path $PROJEKT_ROOT "steamcmd\steamcmd.exe"
+$STEAMCMD_PFAD  = Join-Path $PROJEKT_ROOT "..\steamcmd\steamcmd.exe"
+
+# Definition der Pakete (relativ zum Projekt-Root)
+$DATEIEN_NORMAL = @("StationeersDE\rocketstation_Data")
+$DATEIEN_MOD    = @("SteamMod\About", "SteamMod\GameData")
 
 # Sicherstellen, dass der Scripts-Ordner existiert
 if (!(Test-Path $ORDNER_SCRIPTS)) { New-Item -ItemType Directory -Path $ORDNER_SCRIPTS -Force | Out-Null }
 
-# --- CONFIG.TXT GENERIEREN / LADEN ---
-if (!(Test-Path $DATEI_CONFIG)) {
-    $defaultConfig = @"
-# GitHelfer Konfigurationsdatei
-# -----------------------------------------------------
-# STEAM_WORKSHOP_ID: Deine ID aus der URL im Workshop
-# MOD_QUELLE_ORDNER: Der Unterordner in StationeersDE (z.B. rocketstation_Data oder mirrored_devices)
-# FALLBACK_MOD_NAME: Name, falls name.txt fehlt
-# -----------------------------------------------------
-STEAM_WORKSHOP_ID=3694636244
-MOD_QUELLE_ORDNER=mirrored_devices
-FALLBACK_MOD_NAME=Stationeers-Mod-Mirrored-Devices-Deutsch
-"@
-    Set-Content -Path $DATEI_CONFIG -Value $defaultConfig -Encoding utf8
-    Write-Host "Neue config.txt in Scripts/ erstellt. Bitte Werte pruefen!" -ForegroundColor Yellow
-    Start-Sleep -Seconds 2
-}
-
-# Config-Werte auslesen (einfaches Key=Value Parsing)
-$config = @{}
-Get-Content $DATEI_CONFIG | Where-Object { $_ -match '=' -and $_ -notmatch '^#' } | ForEach-Object {
-    $parts = $_ -split '=', 2
-    $config[$parts[0].Trim()] = $parts[1].Trim()
-}
-
-$STEAM_WORKSHOP_ID = $config["STEAM_WORKSHOP_ID"]
-$MOD_QUELLE_ORDNER = $config["MOD_QUELLE_ORDNER"]
-$FALLBACK_MOD_NAME = $config["FALLBACK_MOD_NAME"]
-
 # --- MOD-NAME & VERSION LADEN ---
-if (Test-Path $DATEI_NAME) { $MOD_NAME = (Get-Content $DATEI_NAME -Raw).Trim() } else { $MOD_NAME = $FALLBACK_MOD_NAME }
+if (Test-Path $DATEI_NAME) { $MOD_NAME = (Get-Content $DATEI_NAME -Raw).Trim() } else { $MOD_NAME = "Stationeers_Deutsch" }
 if (Test-Path $DATEI_VERSION) { $aktuelleVersion = (Get-Content $DATEI_VERSION -Raw).Trim() } else { $aktuelleVersion = "0.0.1" }
 
 $letzteNachricht = ""
@@ -60,7 +34,6 @@ while ($true) {
     Clear-Host
     Write-Host "--- GitHub & Steam Workshop Manager ---" -ForegroundColor Cyan
     Write-Host "Projekt: $MOD_NAME | Version: $aktuelleVersion" -ForegroundColor Green
-    Write-Host "Workshop-ID: $STEAM_WORKSHOP_ID | Quelle: $MOD_QUELLE_ORDNER" -ForegroundColor DarkGray
     Write-Host "Letzte Aktion: $letzteAktion" -ForegroundColor Yellow
     Write-Host ""
     Write-Host "Was moechtest du tun?" -ForegroundColor White
@@ -69,11 +42,12 @@ while ($true) {
     Write-Host "[1] Pull            - Lade die neusten Dateien von GitHub"
     Write-Host "[2] Push (Git)      - Lade die geaenderten Dateien auf GitHub"
     Write-Host "[3] Status-Zeile    - Diff ansehen"
-    Write-Host "[4] ZIP & Sync      - Kopiert Mod-Daten, aktualisiert XML & baut ZIPs"
+    Write-Host "[4] ZIP & Sync      - Kopiert Language, aktualisiert XML & baut ZIPs"
     Write-Host "[5] Release (gh)    - Upload zu GitHub Releases"
     Write-Host "[6] Steam Update    - Upload in den Steam Workshop"
     Write-Host "------------------------------------------------"
-    Write-Host "[V] Version aendern [N] Name aendern"
+    Write-Host "[V] Version aendern"
+	Write-Host "[N] Name aendern"
     Write-Host "[Q] Beenden"
     Write-Host ""
 
@@ -118,47 +92,48 @@ while ($true) {
         "4" {
             Write-Host "`n--- SYNCHRONISIEREN & ZIP ERSTELLUNG ---" -ForegroundColor Yellow
             
-            # 1. Mod-Daten synchronisieren (Pfade dynamisch aus config)
-            $quelleData = Join-Path $PROJEKT_ROOT "StationeersDE\$MOD_QUELLE_ORDNER\StreamingAssets\Language"
-            $zielData   = Join-Path $PROJEKT_ROOT "SteamMod\GameData\Language"
-            if (Test-Path $quelleData) {
-                if (Test-Path $zielData) { Remove-Item $zielData -Recurse -Force }
-                Copy-Item -Path $quelleData -Destination $zielData -Recurse -Force
-                Write-Host "Sprach-/Moddateien aus '$MOD_QUELLE_ORDNER' synchronisiert." -ForegroundColor Green
+            # 1. Sprachdateien synchronisieren (aus Projekt-Root)
+            $quelleLang = Join-Path $PROJEKT_ROOT "StationeersDE\rocketstation_Data\StreamingAssets\Language"
+            $zielLang   = Join-Path $PROJEKT_ROOT "SteamMod\GameData\Language"
+            if (Test-Path $quelleLang) {
+                if (Test-Path $zielLang) { Remove-Item $zielLang -Recurse -Force }
+                Copy-Item -Path $quelleLang -Destination $zielLang -Recurse -Force
+                Write-Host "Sprachdateien synchronisiert." -ForegroundColor Green
             } else {
-                Write-Host "WARNUNG: Quellordner nicht gefunden: $quelleData" -ForegroundColor Red
+                Write-Host "WARNUNG: Quellordner nicht gefunden: $quelleLang" -ForegroundColor Red
             }
 
-            # 2. XML Version aktualisieren
+            # 2. XML Version aktualisieren (Sicherheits-Check + echtes UTF-8 ohne BOM)
             $xmlPfad = Join-Path $PROJEKT_ROOT "SteamMod\About\About.xml"
             if (Test-Path $xmlPfad) {
                 $content = Get-Content $xmlPfad -Raw
+                # Nur schreiben, wenn die Datei nicht leer gelesen wurde und der Tag existiert
                 if (-not [string]::IsNullOrWhiteSpace($content) -and $content -match '<Version>.*</Version>') {
                     $neuerContent = $content -replace '<Version>.*</Version>', "<Version>v$aktuelleVersion</Version>"
                     $utf8NoBom = New-Object System.Text.UTF8Encoding $false
                     [System.IO.File]::WriteAllText($xmlPfad, $neuerContent, $utf8NoBom)
                     Write-Host "About.xml erfolgreich auf v$aktuelleVersion aktualisiert." -ForegroundColor Green
                 } else {
-                    Write-Host "FEHLER: About.xml ist leer oder enthaelt keinen <Version>-Tag!" -ForegroundColor Red
+                    Write-Host "FEHLER: About.xml ist leer oder enthaelt keinen <Version>-Tag! Datei wurde nicht ueberschrieben." -ForegroundColor Red
                 }
             } else {
                 Write-Host "WARNUNG: About.xml nicht gefunden: $xmlPfad" -ForegroundColor Red
             }
             
-            # 3. ZIPs erstellen
+			# 3. ZIPs erstellen
             $zipOrdner = Join-Path $PROJEKT_ROOT "zip"
             if (!(Test-Path $zipOrdner)) { New-Item -ItemType Directory -Path $zipOrdner -Force | Out-Null }
             Remove-Item (Join-Path $zipOrdner "*.zip") -ErrorAction SilentlyContinue
             
             $pfadNormal = Join-Path $zipOrdner "$MOD_NAME-$aktuelleVersion.zip"
-            $quellenNormal = Join-Path $PROJEKT_ROOT "StationeersDE\$MOD_QUELLE_ORDNER"
+            $quellenNormal = Join-Path $PROJEKT_ROOT "StationeersDE\rocketstation_Data"
             Compress-Archive -Path $quellenNormal -DestinationPath $pfadNormal -Force
             
             $pfadMod = Join-Path $zipOrdner "${MOD_NAME}_Mod-$aktuelleVersion.zip"
             $quellenMod = @(
-                (Join-Path $PROJEKT_ROOT "SteamMod\About"),
-                (Join-Path $PROJEKT_ROOT "SteamMod\GameData")
-            )
+				(Join-Path $PROJEKT_ROOT "SteamMod\About"),
+				(Join-Path $PROJEKT_ROOT "SteamMod\GameData")
+			)
             Compress-Archive -Path $quellenMod -DestinationPath $pfadMod -Force
 
             $letzteAktion = "ZIPs erstellt ($aktuelleVersion)"
@@ -192,19 +167,21 @@ while ($true) {
             if (-not $steamNotes) {$steamNotes = "Update v$aktuelleVersion" }
 
             $contentFolder = Join-Path $PROJEKT_ROOT "SteamMod"
+			
+			$steamNotesClean = $steamNotes -replace '"', "'"
 
-            # VDF mit dynamischer ID generieren
-            $vdfContent = @"
+			$vdfContent = @"
 "workshopitem"
 {
- "appid"              "544550"
+ "appid"              "$APP_ID"
  "publishedfileid"    "$STEAM_WORKSHOP_ID"
  "contentfolder"      "$contentFolder"
- "changenotes"        "$steamNotes"
+ "changenote"         "$steamNotesClean"
 }
 "@
+            # Set-Content statt Pipe
             $utf8NoBom = New-Object System.Text.UTF8Encoding $false
-            [System.IO.File]::WriteAllText($VDF_PFAD, $vdfContent, $utf8NoBom)
+			[System.IO.File]::WriteAllText($VDF_PFAD, $vdfContent, $utf8NoBom)
 
             if (Test-Path $STEAMCMD_PFAD) {
                 Start-Process -FilePath $STEAMCMD_PFAD -ArgumentList "+login Bonbonkocher", "+workshop_build_item `"$VDF_PFAD`"", "+quit" -Wait

@@ -119,7 +119,7 @@
       Für weitere Informationen zur Verwendung der Klimaanlage konsultiere die {LINK:TemperatureControlPage;temperature control} Handbuchseite.</Description>
     </RecordThing>
     <RecordThing>
-      <Key>StructureAdvancedFurnace</Key>
+      <Key>StructureAdvancedFurnaceMirrored</Key>
       <Value>Fortgeschrittener Schmelzofen Gespiegelt</Value>
       <Description>Der fortgeschrittene Schmelzofen ist mit integrierten Einlass- und Auslasspumpen ausgestattet, um den Innendruck der Einheit zu steuern.</Description>
     </RecordThing>

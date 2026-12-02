@@ -1,9 +1,19 @@
 ﻿# GitHelfer Konfigurationsdatei
 # -----------------------------------------------------
 # STEAM_WORKSHOP_ID: Deine ID aus der URL im Workshop
-# MOD_QUELLE_ORDNER: Der Unterordner in StationeersDE (z.B. rocketstation_Data oder mirrored_devices)
 # FALLBACK_MOD_NAME: Name, falls name.txt fehlt
+# STEAMCMD_PATH: Relativer Pfad zur steamcmd.exe
+# PROJECT_SOURCE_DIR: Haupt-Entwicklungsordner (relativ zum Root)
+# PROJECT_STEAM_DIR: Ordner, der in den Workshop geladen wird
+# PROJECT_SYNC_SOURCE: (Optional) Unterordner für Sync (z.B. StreamingAssets\Language)
+# PROJECT_SYNC_TARGET: (Optional) Ziel im Steam-Ordner (z.B. GameData\Language)
+# APP_ID: Steam AppID des Basisspiels (z.B. 544550 für Stationeers)
 # -----------------------------------------------------
 STEAM_WORKSHOP_ID=3694636244
-MOD_QUELLE_ORDNER=mirrored_devices
 FALLBACK_MOD_NAME=Stationeers-Mod-Mirrored-Devices-Deutsch
+STEAMCMD_PATH=..\steamcmd\steamcmd.exe
+PROJECT_SOURCE_DIR=StationeersDE\mirrored_devices
+PROJECT_STEAM_DIR=SteamMod
+PROJECT_SYNC_SOURCE=StreamingAssets\Language
+PROJECT_SYNC_TARGET=GameData\Language
+APP_ID=544550
