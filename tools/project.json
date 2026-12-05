@@ -1,0 +1,24 @@
+{
+  "projectName": "Stationeers-Mod-Mirrored-Devices-Deutsch",
+  "modType": "language-pack",
+  "modFolder": "mod",
+  "version": {
+    "versionGame": "0.2.6428.27798",
+    "versionProjekt": "0.0.3"
+  },
+  "steam": {
+    "enabled": true,
+    "steamName": "Mirrored-Devices-Deutsch",
+    "login": "Bonbonkocher",
+    "appId": "544550",
+    "workshopId": "3694636244"
+  },
+  "zips": {
+    "buildModZip": true,
+    "buildGameOverrideZip": false
+  },
+  "csharp": {
+    "enabled": false,
+    "csprojPath": ""
+  }
+}

@@ -1,0 +1,15 @@
+# Build- & Temp-Ordner vom Helfer-Skript
+/zip/
+/temp/
+update_mod.vdf
+tools/local.config.json
+
+# Visual Studio / C# Build-Reste
+bin/
+obj/
+.vs/
+*.user
+
+# Windows-Systemdateien
+Thumbs.db
+desktop.ini
